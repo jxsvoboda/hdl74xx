@@ -39,6 +39,6 @@ end c74hc00;
 architecture c74hc00_arch of c74hc00 is
 begin
 
-    Y <= not (A and B);
+    Y <= A nand B;
 
 end c74hc00_arch;

@@ -35,7 +35,8 @@ sources_test = \
 	test/core/test_c74hc00.vhd \
 	test/core/test_c74hc02.vhd \
 	test/core/test_c74hc04.vhd \
-	test/core/test_c74hc05.vhd
+	test/core/test_c74hc05.vhd \
+	test/core/test_c74hc86.vhd
 
 sources = \
 	$(sources_dep) \
@@ -45,7 +46,8 @@ units = \
 	test_c74hc00 \
 	test_c74hc02 \
 	test_c74hc04 \
-	test_c74hc05
+	test_c74hc05 \
+	test_c74hc86
 
 objects_test = $(sources_test:.vhd=.o)
 e_objects = $(addprefix e~,$(objects_test))
@@ -53,12 +55,14 @@ objects_dep = \
 	c74hc00.o \
 	c74hc02.o \
 	c74hc04.o \
-	c74hc05.o
+	c74hc05.o \
+	c74hc86.o
 objects_test = \
 	test_c74hc00.o \
 	test_c74hc02.o \
 	test_c74hc04.o \
-	test_c74hc05.o
+	test_c74hc05.o \
+	test_c74hc86.o
 objects = \
 	$(objects_dep) \
 	$(objects_test)

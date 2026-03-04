@@ -39,6 +39,6 @@ end c74hc02;
 architecture c74hc02_arch of c74hc02 is
 begin
 
-    Y <= not (A or B);
+    Y <= A nor B;
 
 end c74hc02_arch;

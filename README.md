@@ -11,8 +11,10 @@ so that the circuits can also be synthesized.
 List of implemented integrated circuits
 ---------------------------------------
   * 74HC00 4x 2-input NAND
+  * 74HC02 4x 2-input NOR
   * 74HC04 6x inverter
   * 74HC05 6x inverter with open-drain outputs
+  * 74HC86 4x 2-input XOR
 
 Compiling
 ---------
