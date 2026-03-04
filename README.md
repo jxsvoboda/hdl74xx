@@ -19,5 +19,14 @@ This builds all the units and the test binaries.
 
 Running tests
 -------------
-Simply run the individual test_xxx binaries. Typically, the output must
-be verified manually for correctness.
+Simply type:
+
+    $ make tests
+
+This should succeed and make should return zero exit code. Repeated invocation
+should say there is nothing to do. Note that the test binaries stop
+with assertion failure - this is normal, because it is the only way to
+terminate the simulation. If the test is successful, it prints SUCCESS.
+The makefile parses this output and it ignores the actual exit value from
+test binaries.
+

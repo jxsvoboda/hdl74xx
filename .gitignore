@@ -1,3 +1,5 @@
-*.o
-test_c74hc04
-work-obj93.cf
+/*.o
+/test_c74hc04
+/test_*.txt
+/test_*.suc
+/work-obj93.cf

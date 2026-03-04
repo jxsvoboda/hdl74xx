@@ -47,10 +47,12 @@ objects_test = \
 objects = \
 	$(objects_dep) \
 	$(objects_test)
+test_results = $(units:=.txt)
+test_success = $(test_results:.txt=.suc)
 
 all: $(objects) $(units)
-obj: $(objects)
-	echo "$(objects)"
+
+tests: $(test_success)
 
 c%.o: src/core/c%.vhd
 	$(GHDL) -a $(GHDL_FLAGS) $<
@@ -58,8 +60,15 @@ c%.o: src/core/c%.vhd
 test_c%.o: test/core/test_c%.vhd
 	$(GHDL) -a $(GHDL_FLAGS) $<
 
+test_%.txt: test_%
+	-./$< >$@
+
+test_%.suc: test_%.txt
+	grep SUCCESS $< >$@ || (rm $@ ; exit 1)
+
 $(units): $(objects)
 	$(GHDL) -e $(GHDL_FLAGS) $@
 
 clean:
-	rm -f $(objects) $(e_objects) $(units) work-obj93.cf
+	rm -f $(objects) $(e_objects) $(units) $(test_results) $(test_success) \
+	work-obj93.cf
