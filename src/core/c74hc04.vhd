@@ -29,7 +29,7 @@ entity c74hc04 is
     port (
 	-- Input for each inverter
 	A : in std_logic_vector(1 to 6);
-	-- Output for each inverter
+	-- Output from each inverter
 	Y : out std_logic_vector(1 to 6)
     );
 end c74hc04;

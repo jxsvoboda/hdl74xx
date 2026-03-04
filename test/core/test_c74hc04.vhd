@@ -24,14 +24,77 @@
 
 library IEEE;
 use IEEE.std_logic_1164.all;
-use IEEE.numeric_std.all;
 use std.textio.all;
 
 entity test_c74hc04 is
 end test_c74hc04;
 
 architecture test_c74hc04_arch of test_c74hc04 is
+    component c74hc04 is
+        port (
+	    -- Input for each inverter
+	    A : in std_logic_vector(1 to 6);
+	    -- Output from each inverter
+	    Y : out std_logic_vector(1 to 6)
+	);
+    end component;
+
+    -- Input for each inverter
+    signal A : std_logic_vector(1 to 6);
+    -- Output from each inverter
+    signal Y : std_logic_vector(1 to 6);
+    -- Test signal for comparison
+    signal T : std_logic_vector(1 to 6);
 
 begin
+    process
+    begin
+	wait for 100 ns;
+	write (output, "Starting test." & LF);
+
+	-- Test with inputs all zeros.
+	A <= "000000";
+	wait for 100 ns;
+	if Y /= "111111" then
+	assert false
+	    report "FAIL"
+	    severity failure;
+	end if;
+
+	-- Test with inputs all ones.
+	A <= "111111";
+	wait for 100 ns;
+	if Y /= "000000" then
+	assert false
+	    report "FAIL"
+	    severity failure;
+	end if;
+
+	-- Test with single bit set.
+	A <= "000000";
+	T <= "111111";
+	for i in 1 to 6 loop
+	    A(i) <= '1';
+	    T(i) <= '0';
+	    wait for 100 ns;
+	    if Y /= T then
+		assert false
+		    report "FAILURE"
+		    severity failure;
+	    end if;
+
+	    A(i) <= '0';
+	    T(i) <= '1';
+	end loop;
+
+	assert false
+	    report "SUCCESS"
+	    severity failure;
+    end process;
+
+    c74hc04_pm : c74hc04 port map (
+	A => A,
+	Y => Y
+    );
 
 end test_c74hc04_arch;
