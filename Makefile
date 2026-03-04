@@ -26,12 +26,14 @@ GHDL = ghdl
 GHDL_FLAGS = -g
 
 sources_dep = \
-	src/core/c74hc09.vhd \
+	src/core/c74hc00.vhd \
+	src/core/c74hc02.vhd \
 	src/core/c74hc04.vhd \
 	src/core/c74hc05.vhd
 
 sources_test = \
 	test/core/test_c74hc00.vhd \
+	test/core/test_c74hc02.vhd \
 	test/core/test_c74hc04.vhd \
 	test/core/test_c74hc05.vhd
 
@@ -41,6 +43,7 @@ sources = \
 
 units = \
 	test_c74hc00 \
+	test_c74hc02 \
 	test_c74hc04 \
 	test_c74hc05
 
@@ -48,10 +51,12 @@ objects_test = $(sources_test:.vhd=.o)
 e_objects = $(addprefix e~,$(objects_test))
 objects_dep = \
 	c74hc00.o \
+	c74hc02.o \
 	c74hc04.o \
 	c74hc05.o
 objects_test = \
 	test_c74hc00.o \
+	test_c74hc02.o \
 	test_c74hc04.o \
 	test_c74hc05.o
 objects = \

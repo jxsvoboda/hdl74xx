@@ -124,7 +124,7 @@ begin
 		    severity failure;
 	    end if;
 
-	    A(i) <= '0';
+	    B(i) <= '0';
 	    T(i) <= '1';
 	end loop;
 
