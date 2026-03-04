@@ -1,0 +1,65 @@
+#
+# 74xx series integrated circuits in VHDL
+#
+# Copyright 2026 Jiri Svoboda
+#
+# Permission is hereby granted, free of charge, to any person obtaining 
+# copy of this software and associated documentation files (the "Software"),
+# to deal in the Software without restriction, including without limitation
+# the rights to use, copy, modify, merge, publish, distribute, sublicense,
+# and/or sell copies of the Software, and to permit persons to whom the
+# Software is furnished to do so, subject to the following conditions:
+#
+# The above copyright notice and this permission notice shall be included
+# in all copies or substantial portions of the Software.
+#
+# THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+# OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+# FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL
+# THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+# LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+# FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+# DEALINGS IN THE SOFTWARE.
+#
+
+GHDL = ghdl
+GHDL_FLAGS = -g
+
+sources_dep = \
+	src/core/c74hc04.vhd
+
+sources_test = \
+	test/core/test_c74hc04.vhd
+
+sources = \
+	$(sources_dep) \
+	$(sources_test)
+
+units = \
+	test_c74hc04
+
+objects_test = $(sources_test:.vhd=.o)
+e_objects = $(addprefix e~,$(objects_test))
+objects_dep = \
+	c74hc04.o
+objects_test = \
+	test_c74hc04.o
+objects = \
+	$(objects_dep) \
+	$(objects_test)
+
+all: $(objects) $(units)
+obj: $(objects)
+	echo "$(objects)"
+
+c%.o: src/core/c%.vhd
+	$(GHDL) -a $(GHDL_FLAGS) $<
+
+test_c%.o: test/core/test_c%.vhd
+	$(GHDL) -a $(GHDL_FLAGS) $<
+
+$(units): $(objects)
+	$(GHDL) -e $(GHDL_FLAGS) $@
+
+clean:
+	rm -f $(objects) $(e_objects) $(units) work-obj93.cf
