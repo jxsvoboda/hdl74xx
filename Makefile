@@ -32,6 +32,7 @@ sources_dep = \
 	src/core/c74hc05.vhd \
 	src/core/c74hc10.vhd \
 	src/core/c74hc21.vhd \
+	src/core/c74hc32.vhd \
 	src/core/c74hc86.vhd
 
 sources_test = \
@@ -41,6 +42,7 @@ sources_test = \
 	test/core/test_c74hc05.vhd \
 	test/core/test_c74hc10.vhd \
 	test/core/test_c74hc21.vhd \
+	test/core/test_c74hc32.vhd \
 	test/core/test_c74hc86.vhd
 
 sources = \
@@ -54,6 +56,7 @@ units = \
 	test_c74hc05 \
 	test_c74hc10 \
 	test_c74hc21 \
+	test_c74hc32 \
 	test_c74hc86
 
 objects_test = $(sources_test:.vhd=.o)
@@ -65,6 +68,7 @@ objects_dep = \
 	c74hc05.o \
 	c74hc10.o \
 	c74hc21.o \
+	c74hc32.o \
 	c74hc86.o
 objects_test = \
 	test_c74hc00.o \
@@ -73,6 +77,7 @@ objects_test = \
 	test_c74hc05.o \
 	test_c74hc10.o \
 	test_c74hc21.o \
+	test_c74hc32.o \
 	test_c74hc86.o
 objects = \
 	$(objects_dep) \
