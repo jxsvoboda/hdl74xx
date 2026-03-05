@@ -33,6 +33,7 @@ srclist_core = \
 	c74hc10.vhd \
 	c74hc21.vhd \
 	c74hc32.vhd \
+	c74hc373.vhd \
 	c74hc86.vhd
 
 sources_dep = $(addprefix src/core/,$(srclist_core))

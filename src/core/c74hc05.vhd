@@ -39,6 +39,7 @@ begin
 
     process(A)
     begin
+	-- Output is either low or high impedance.
 	for i in 1 to 6 loop
 	    if A(i) = '1' then
 		Y(i) <= '0';

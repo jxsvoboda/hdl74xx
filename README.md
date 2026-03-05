@@ -17,6 +17,7 @@ List of implemented integrated circuits
   * 74HC10 3x 3-input NAND
   * 74HC21 2x 4-input AND
   * 74HC32 4x 2-input OR
+  * 74HC373 8x transparent D-type latch with 3-state outputs
   * 74HC51 2x2-input, 2x3-input AND-OR-INVERT
   * 74HC86 4x 2-input XOR
 
