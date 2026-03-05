@@ -31,7 +31,7 @@ entity c74hc10 is
 	A : in std_logic_vector(1 to 3);
 	-- B input for each NAND gate
 	B : in std_logic_vector(1 to 3);
-	-- B input for each NAND gate
+	-- C input for each NAND gate
 	C : in std_logic_vector(1 to 3);
 	-- Output from each NAND gate
 	Y : out std_logic_vector(1 to 3)

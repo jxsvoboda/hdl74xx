@@ -15,6 +15,7 @@ List of implemented integrated circuits
   * 74HC04 6x inverter
   * 74HC05 6x inverter with open-drain outputs
   * 74HC10 3x 3-input NAND
+  * 74HC21 2x 4-input AND
   * 74HC86 4x 2-input XOR
 
 Compiling

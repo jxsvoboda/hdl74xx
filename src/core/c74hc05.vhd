@@ -1,5 +1,5 @@
 --
--- 74HC04 6x inverter with open-drain outputs core
+-- 74HC05 6x inverter with open-drain outputs core
 --
 -- Copyright 2026 Jiri Svoboda
 --

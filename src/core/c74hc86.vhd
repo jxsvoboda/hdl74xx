@@ -1,5 +1,5 @@
 --
--- 74HC02 4x 2-input XOR core
+-- 74HC86 4x 2-input XOR core
 --
 -- Copyright 2026 Jiri Svoboda
 --
